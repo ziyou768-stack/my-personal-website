@@ -77,6 +77,113 @@ body::after {
   overflow-x: hidden;
 }
 
+/* Hero Section - 全屏欢迎首页 */
+.hero-section {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* 多云效果天空渐变 - 蓝色度更高的灰蓝色 */
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 25%, #93c5fd 50%, #bfdbfe 75%, #dbeafe 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 视频背景样式 - 将视频放在public/videos/文件夹下 */
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* 视频背景遮罩 - 让文字更清晰 */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+/* Hero内容容器 */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+/* Logo文字 - 自适应 */
+.hero-logo {
+  font-size: clamp(18px, 2.5vw, 28px);
+  font-weight: 300;
+  letter-spacing: 0.3vw;
+  margin-bottom: 4vh;
+  opacity: 0.9;
+  text-transform: uppercase;
+}
+
+/* 主标题 - 自适应 */
+.hero-title {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 700;
+  margin-bottom: 2vh;
+  letter-spacing: 0.2vw;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 副标题 - 自适应 */
+.hero-subtitle {
+  font-size: clamp(16px, 2vw, 24px);
+  font-weight: 400;
+  margin-bottom: 5vh;
+  opacity: 0.9;
+  letter-spacing: 0.1vw;
+}
+
+/* Begin Journey按钮 - 使用vw/vh实现页面自适应 */
+.hero-button {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  padding: 1.2vh 3vw;
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.15vw;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  min-width: 180px;
+  min-height: 50px;
+}
+
+.hero-button:hover {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* 主内容区域 */
+.main-content {
+  width: 100%;
+  background-color: var(--bg-color);
+}
+
 /* 顶部导航栏 - 极简居中 */
 .top-nav {
   width: 100vw;
@@ -860,7 +967,28 @@ body::after {
   .app::after {
     display: none;
   }
-  
+
+  /* Hero Section 移动端适配 */
+  .hero-title {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(14px, 4vw, 16px);
+  }
+
+  .hero-logo {
+    font-size: clamp(16px, 5vw, 18px);
+    margin-bottom: 3vh;
+  }
+
+  .hero-button {
+    padding: 1.5vh 5vw;
+    font-size: clamp(13px, 3.5vw, 14px);
+    min-width: 150px;
+    min-height: 45px;
+  }
+
   .top-nav ul {
     gap: 30px;
   }
